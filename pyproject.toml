@@ -24,10 +24,10 @@ train = ["torch", "transformers>=4.51", "peft", "datasets", "pandas"]
 onepass-serve = "onepass.serve:main"
 
 [project.urls]
-Homepage = "https://github.com/samadpls/onepass"
+Homepage = "https://github.com/samadpls/onepass-decision-model"
 Author = "https://samadpls.com"
-Repository = "https://github.com/samadpls/onepass"
-Documentation = "https://github.com/samadpls/onepass/tree/main/docs"
+Repository = "https://github.com/samadpls/onepass-decision-model"
+Documentation = "https://github.com/samadpls/onepass-decision-model/tree/main/docs"
 "Hugging Face" = "https://huggingface.co/collections/samadpls/onepass-6b06dee3eabd91e4de4df427"
 
 [build-system]
