@@ -6,12 +6,12 @@ With [uv](https://docs.astral.sh/uv/) and nothing else installed, download the 8
 0.6B model and start the server:
 
 ```bash
-uvx --from huggingface_hub hf download samadpls/onepass-qwen3-0.6b-GGUF onepass-qwen3-0.6b-Q8_0.gguf --local-dir .
+uvx --from huggingface_hub hf download samadpls/onepass-decision-qwen3-0.6b-GGUF onepass-qwen3-0.6b-Q8_0.gguf --local-dir .
 uvx --from "onepassai[serve]" onepass-serve onepass-qwen3-0.6b-Q8_0.gguf
 ```
 
 For the 1.7B, download `onepass-qwen3-1.7b-Q8_0.gguf` from
-[samadpls/onepass-qwen3-1.7b-GGUF](https://huggingface.co/samadpls/onepass-qwen3-1.7b-GGUF)
+[samadpls/onepass-decision-qwen3-1.7b-GGUF](https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b-GGUF)
 and add `--temperature 1.05`.
 
 To use it inside your own project:
@@ -66,7 +66,7 @@ import json
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-MODEL = "samadpls/onepass-qwen3-0.6b"
+MODEL = "samadpls/onepass-decision-qwen3-0.6b"
 TEMPERATURE = 1.0  # the calibration temperature: 1.0 for the 0.6B, 1.05 for the 1.7B
 SYSTEM = "You are a decision model. Read the state, then answer every question with the letter of one option."
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

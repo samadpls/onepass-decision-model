@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="onepass: one pass, every answer" src="https://raw.githubusercontent.com/samadpls/onepass/main/assets/hero.svg" width="100%">
+  <img alt="onepass: one pass, every answer" src="https://raw.githubusercontent.com/samadpls/onepass-decision-model/main/assets/hero.svg" width="100%">
 </p>
 
 A tiny open decision model. You give it a piece of text (the "state") and typed
@@ -10,7 +10,7 @@ forward pass. It generates no tokens, so the output can never be malformed.
 The model is Qwen3-0.6B (or Qwen3-1.7B) with a LoRA adapter, trained on open
 datasets. It was never trained on the benchmark it is scored on.
 
-[![Watch the 90-second demo](https://raw.githubusercontent.com/samadpls/onepass/main/assets/demo-thumbnail.png)](https://www.youtube.com/watch?v=ZZR8TRsX1h4)
+[![Watch the 90-second demo](https://raw.githubusercontent.com/samadpls/onepass-decision-model/main/assets/demo-thumbnail.png)](https://www.youtube.com/watch?v=ZZR8TRsX1h4)
 
 **Watch the demo (90 seconds):** [youtube.com/watch?v=ZZR8TRsX1h4](https://www.youtube.com/watch?v=ZZR8TRsX1h4)
 
@@ -18,12 +18,12 @@ All models are in the [onepass collection](https://huggingface.co/collections/sa
 
 | Size | transformers | GGUF (llama.cpp) | LoRA adapter |
 |---|---|---|---|
-| 0.6B | [onepass-qwen3-0.6b](https://huggingface.co/samadpls/onepass-qwen3-0.6b) | [onepass-qwen3-0.6b-GGUF](https://huggingface.co/samadpls/onepass-qwen3-0.6b-GGUF) | [onepass-qwen3-0.6b-lora](https://huggingface.co/samadpls/onepass-qwen3-0.6b-lora) |
-| 1.7B | [onepass-qwen3-1.7b](https://huggingface.co/samadpls/onepass-qwen3-1.7b) | [onepass-qwen3-1.7b-GGUF](https://huggingface.co/samadpls/onepass-qwen3-1.7b-GGUF) | [onepass-qwen3-1.7b-lora](https://huggingface.co/samadpls/onepass-qwen3-1.7b-lora) |
+| 0.6B | [onepass-decision-qwen3-0.6b](https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b) | [onepass-decision-qwen3-0.6b-GGUF](https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b-GGUF) | [onepass-decision-qwen3-0.6b-lora](https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b-lora) |
+| 1.7B | [onepass-decision-qwen3-1.7b](https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b) | [onepass-decision-qwen3-1.7b-GGUF](https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b-GGUF) | [onepass-decision-qwen3-1.7b-lora](https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b-lora) |
 
 ## What it does
 
-![A support message, two questions, and the answer probabilities onepass returned](https://raw.githubusercontent.com/samadpls/onepass/main/assets/example.png)
+![A support message, two questions, and the answer probabilities onepass returned](https://raw.githubusercontent.com/samadpls/onepass-decision-model/main/assets/example.png)
 
 The probabilities above are the real output of the 8-bit 0.6B model for this message.
 Every question gets a probability for each of its options, read from one forward pass.
@@ -45,7 +45,7 @@ Accuracy: higher is better. KL from gold, Brier and ECE: lower is better.
 
 The 8-bit file (639 MB for the 0.6B) gives almost the same answers as the 16-bit one.
 Results by question type, four held-out human-labelled sets, every file size, and what
-happens when the model writes its answers instead: [docs/results.md](https://github.com/samadpls/onepass/blob/main/docs/results.md).
+happens when the model writes its answers instead: [docs/results.md](https://github.com/samadpls/onepass-decision-model/blob/main/docs/results.md).
 
 ## Quick start
 
@@ -53,7 +53,7 @@ With [uv](https://docs.astral.sh/uv/) and nothing else installed, download the 8
 0.6B model and start the local server and demo page:
 
 ```bash
-uvx --from huggingface_hub hf download samadpls/onepass-qwen3-0.6b-GGUF onepass-qwen3-0.6b-Q8_0.gguf --local-dir .
+uvx --from huggingface_hub hf download samadpls/onepass-decision-qwen3-0.6b-GGUF onepass-qwen3-0.6b-Q8_0.gguf --local-dir .
 uvx --from "onepassai[serve]" onepass-serve onepass-qwen3-0.6b-Q8_0.gguf
 ```
 
@@ -64,7 +64,7 @@ uv run --extra serve --with streamlit --with huggingface_hub streamlit run demo/
 ```
 
 The HTTP API, the Python API, the 1.7B model, and a copy-paste version that needs only
-`transformers`: [docs/usage.md](https://github.com/samadpls/onepass/blob/main/docs/usage.md).
+`transformers`: [docs/usage.md](https://github.com/samadpls/onepass-decision-model/blob/main/docs/usage.md).
 
 ## How it works
 
@@ -78,15 +78,15 @@ The HTTP API, the Python API, the 1.7B model, and a copy-paste version that need
 4. **One decode call at run time.** The whole prompt goes into one llama.cpp batch,
    with scores read only at the answer positions.
 
-The data, how it was cleaned, and the training setup: [docs/training.md](https://github.com/samadpls/onepass/blob/main/docs/training.md).
+The data, how it was cleaned, and the training setup: [docs/training.md](https://github.com/samadpls/onepass-decision-model/blob/main/docs/training.md).
 
 ## Docs
 
 | Page | What's in it |
 |---|---|
-| [docs/results.md](https://github.com/samadpls/onepass/blob/main/docs/results.md) | Full benchmark results, held-out sets, GGUF sizes, generation baseline |
-| [docs/usage.md](https://github.com/samadpls/onepass/blob/main/docs/usage.md) | Server, HTTP API, Python, demo app, using it with only `transformers` |
-| [docs/training.md](https://github.com/samadpls/onepass/blob/main/docs/training.md) | Prompt layout, data sources, cleaning, LoRA training, calibration, and how the first model failed |
+| [docs/results.md](https://github.com/samadpls/onepass-decision-model/blob/main/docs/results.md) | Full benchmark results, held-out sets, GGUF sizes, generation baseline |
+| [docs/usage.md](https://github.com/samadpls/onepass-decision-model/blob/main/docs/usage.md) | Server, HTTP API, Python, demo app, using it with only `transformers` |
+| [docs/training.md](https://github.com/samadpls/onepass-decision-model/blob/main/docs/training.md) | Prompt layout, data sources, cleaning, LoRA training, calibration, and how the first model failed |
 
 ## Credit
 

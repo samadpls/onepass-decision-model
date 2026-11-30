@@ -11,7 +11,7 @@ from huggingface_hub import hf_hub_download
 from onepass.model import Model
 from onepass.prompt import KIND, options
 
-REPO, FILE = "samadpls/onepass-qwen3-0.6b-GGUF", "onepass-qwen3-0.6b-Q8_0.gguf"
+REPO, FILE = "samadpls/onepass-decision-qwen3-0.6b-GGUF", "onepass-qwen3-0.6b-Q8_0.gguf"
 
 EXAMPLES = {
     "Support message": ("My card was charged twice for one order. Please refund the extra charge today.", {
@@ -165,8 +165,8 @@ HERO = """<div class="op-hero"><div>
   <div class="op-kicker">Open decision model</div>
   <div class="op-word">onepass</div>
   <div class="op-line">One pass. Every answer.</div>
-  <div class="op-links"><a href="https://github.com/samadpls/onepass" target="_blank">GitHub</a><a
-    href="https://huggingface.co/samadpls/onepass-qwen3-0.6b-GGUF" target="_blank">Model</a><a
+  <div class="op-links"><a href="https://github.com/samadpls/onepass-decision-model" target="_blank">GitHub</a><a
+    href="https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b-GGUF" target="_blank">Model</a><a
     href="https://huggingface.co/collections/samadpls/onepass-6b06dee3eabd91e4de4df427" target="_blank">Collection</a></div>
 </div>
 <div class="op-right"><svg viewBox="0 0 560 520" aria-hidden="true">
@@ -197,7 +197,7 @@ def shown_json(answers):
                        for qid, a in answers.items()}, indent=2, ensure_ascii=False)
 
 
-st.set_page_config(page_title="onepass", page_icon="https://raw.githubusercontent.com/samadpls/onepass/main/assets/logo.png",
+st.set_page_config(page_title="onepass", page_icon="https://raw.githubusercontent.com/samadpls/onepass-decision-model/main/assets/logo.png",
                    layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
 st.markdown(HERO, unsafe_allow_html=True)
